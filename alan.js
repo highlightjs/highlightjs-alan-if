@@ -17,7 +17,7 @@ License: MIT License
 //       that tended to create more autodetection conflicts, as it's similar and
 //       it doesn't define any explicit relevance values.
 // -----------------------------------------------------------------------------
-function(hljs) {
+module.exports = function(hljs) {
   var STRINGS = {
     className: 'string',
     begin: '"', end: '"',
@@ -86,7 +86,7 @@ function(hljs) {
       STRINGS
     ]
   };
-}
+};
 /*==============================================================================
                                    CHANGELOG
 ================================================================================

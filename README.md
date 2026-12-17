@@ -7,6 +7,35 @@ Syntax highlighting for [Alan] Interactive Fiction language.
 
 - https://github.com/highlightjs/highlightjs-alan-if
 
+## Browser
+
+Load the browser build **after** Highlight.js. It registers the language as
+`alan` (alias `i`); no second call to `registerLanguage` is needed.
+
+```html
+<link rel="stylesheet" href="/path/to/styles/github.min.css">
+<pre><code class="language-alan">THE library ISA LOCATION END THE library.</code></pre>
+<script src="/path/to/highlight.min.js"></script>
+<script src="/path/to/dist/alan.min.js"></script>
+<script>hljs.highlightAll();</script>
+```
+
+## Node.js
+
+Install `highlight.js` and this repository, then register the factory once:
+
+```js
+const hljs = require('highlight.js/lib/core');
+hljs.registerLanguage('alan', require('highlightjs-alan-if'));
+const code = 'THE library ISA LOCATION END THE library.';
+console.log(hljs.highlight(code, { language: 'alan' }).value);
+```
+
+## Development
+
+Run `npm install`, then `npm run build` to regenerate `dist/alan.min.js` from
+`alan.js`. Run `npm test` to compare both entry points with the fixtures.
+
 # License
 
 ```
