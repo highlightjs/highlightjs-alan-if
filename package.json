@@ -4,7 +4,8 @@
   "description": "highlight.js syntax definition for Alan Interactive Fiction language",
   "main": "alan.js",
   "scripts": {
-    "test": "./node_modules/.bin/mocha --reporter spec"
+    "build": "node build.js",
+    "test": "node test/browser.js"
   },
   "repository": {
     "type": "git",
@@ -22,5 +23,9 @@
   "bugs": {
     "url": "https://github.com/highlightjs/highlightjs-alan/issues"
   },
-  "homepage": "https://github.com/highlightjs/highlightjs-alan#readme"
+  "homepage": "https://github.com/highlightjs/highlightjs-alan#readme",
+  "devDependencies": {
+    "highlight.js": "^11.11.1",
+    "terser": "5.51.4"
+  }
 }
